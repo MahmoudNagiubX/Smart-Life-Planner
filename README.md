@@ -2,8 +2,6 @@
 
 <img src="docs/images/banner.webp" alt="Smart Life Planner: tasks, habits, focus and prayer times in one daily plan" width="100%" />
 
-# Smart Life Planner
-
 **A mobile app that plans your day around your tasks, your energy and your prayer times.**
 
 [![CI](https://github.com/MahmoudNagiubX/Smart-Life-Planner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Smart-Life-Planner/actions/workflows/ci.yml)
