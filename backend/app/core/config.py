@@ -24,6 +24,7 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+        extra = "ignore"  # docker-compose reads POSTGRES_* from the same file
 
 
 settings = Settings()

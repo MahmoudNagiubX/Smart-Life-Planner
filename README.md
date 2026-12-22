@@ -1,527 +1,144 @@
 <div align="center">
 
-# 🌌 Smart Life Planner
+<img src="docs/images/banner.webp" alt="Smart Life Planner: tasks, habits, focus and prayer times in one daily plan" width="100%" />
 
-### AI-Powered Productivity, Lifestyle & Spiritual Planning App
+# Smart Life Planner
 
-**A modern personal life operating system that combines tasks, notes, habits, focus, voice capture, reminders, spiritual planning, and intelligent suggestions in one organized mobile experience.**
+**A mobile app that plans your day around your tasks, your energy and your prayer times.**
 
-<br />
+[![CI](https://github.com/MahmoudNagiubX/Smart-Life-Planner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Smart-Life-Planner/actions/workflows/ci.yml)
 
-![Flutter](https://img.shields.io/badge/Flutter-Mobile-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Riverpod](https://img.shields.io/badge/Riverpod-State%20Management-6C5CE7?style=for-the-badge)
-![AI](https://img.shields.io/badge/AI-Assisted%20Planning-FF4FD8?style=for-the-badge)
+<img src="https://img.shields.io/badge/Flutter-6A3DF0?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+<img src="https://img.shields.io/badge/Riverpod-6A3DF0?style=for-the-badge" alt="Riverpod" />
+<img src="https://img.shields.io/badge/FastAPI-6A3DF0?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/PostgreSQL-6A3DF0?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/SQLAlchemy-6A3DF0?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
 
-<br />
-
-<img src="docs/Cover.png" alt="Smart Life Planner Cover" width="780" />
-
-<br />
-
-**Built by [Mahmoud Nagiub](https://github.com/MahmoudNagiubX)**  
-Software Engineering Student · AI & Software Engineering
+[Screenshots](#screenshots) · [Features](#features) · [Daily plan](#how-the-daily-plan-works) · [Architecture](#architecture) · [Run it](#run-it-locally)
 
 </div>
 
----
+## Overview
 
-## 📌 Table of Contents
+Most people keep tasks, habits, notes, a focus timer and prayer times in separate apps. Smart Life Planner puts them together, then uses all of it to suggest a realistic plan for the day. It works in English and Arabic.
 
-- [Overview](#-overview)
-- [Why Smart Life Planner?](#-why-smart-life-planner)
-- [Key Features](#-key-features)
-- [H-ASAE Scheduling Engine](#-h-asae-scheduling-engine)
-- [Architecture](#-architecture)
-- [Project Structure](#-project-structure)
-- [How to Run](#-how-to-run)
-- [Testing](#-testing)
-- [Current Status](#-current-status)
-- [Author](#-author)
+## Screenshots
 
----
+| Home | Daily plan | Prayer times | Tasks |
+|---|---|---|---|
+| ![Home screen with today's tasks, next prayer and focus timer](docs/images/home.webp) | ![Daily plan with scored focus blocks from 6:30 in the morning](docs/images/daily-plan.webp) | ![Prayer screen showing Isha next and four prayers completed](docs/images/prayer.webp) | ![Task list with priorities and progress for today](docs/images/tasks.webp) |
 
-## 🌍 Overview
-
-**Smart Life Planner** is a full-stack Flutter + FastAPI application designed to help users manage their day from one place.
-
-Instead of switching between separate apps for tasks, notes, focus, habits, reminders, and prayer tools, Smart Life Planner unifies them into a single intelligent workflow.
-
-> **Smart Life Planner is more than a task manager — it is a personal life operating system.**
-
-It helps users:
-
-- plan their day clearly
-- capture ideas instantly
-- organize tasks with multiple productivity views
-- stay focused with structured focus sessions
-- build consistent habits
-- track prayer, Quran, Ramadan, and spiritual goals
-- receive smart suggestions based on real daily context
-
----
-
-## 🎯 Why Smart Life Planner?
-
-Most productivity tools solve only one part of life:
-
-| Need | Typical App Type | Limitation |
+| Habits | Focus | Notes |
 |---|---|---|
-| Tasks | Todoist / TickTick style tools | Task-focused only |
-| Notes | Google Keep style tools | Notes are disconnected from planning |
-| Focus | Pomodoro apps | Timer without full daily context |
-| Habits | Habit trackers | Separate from tasks and goals |
-| Prayer | Prayer apps | Spiritual routine isolated from productivity |
+| ![Habit list with streaks and categories](docs/images/habits.webp) | ![Focus timer set to a 25 minute session](docs/images/focus.webp) | ![Notes grid with tags and a checklist](docs/images/notes.webp) |
 
-**Smart Life Planner combines productivity, self-improvement, and spiritual balance in one connected system.**
+These show the real app and backend, run on a desktop with made-up data.
 
----
+## Features
 
-## ✨ Key Features
-
-### 🔐 Authentication & Account
-
-- Email/password registration and login
-- Email verification and password reset codes
-- Google and Apple Sign-In support with setup-aware configuration checks
-- Profile, settings, support, and delete-account flow
-
-### 🧭 Personalized Onboarding
-
-The onboarding flow asks for language, country/city, goals, wake/sleep time, daily rhythm, prayer preferences, and permissions.
-
-This allows the app to personalize the dashboard, habits, prayer setup, and suggestions from the first launch.
-
-### 🏠 Smart Dashboard
-
-The Home dashboard gives a clear daily overview:
-
-- daily progress
-- today’s tasks
-- next prayer
-- focus shortcut
-- habits overview
-- AI suggestion card
-- quick access through the center action button
-
-### ⚡ Quick Capture + Voice
-
-Users can quickly create:
-
-- tasks
-- notes
-- checklists
-- voice tasks
-- voice notes
-
-Voice capture can analyze a transcript, extract tasks, detect dates or deadlines, assign priority, and prepare the result before adding it to the task system.
-
-### 📋 Task Management
-
-Task management supports several productivity styles:
-
-- task list
-- pending / completed tasks
-- GTD workflow
-- Kanban board
-- Eisenhower Matrix
-- Calendar view
-- project and timeline views
-
-### 🎯 Focus System
-
-The Focus module helps users turn plans into action with focus sessions, timer-based work, focus tracking, and visual progress.
-
-### 🔁 Habit Tracking
-
-The habit system supports habit creation, completion, streaks, reminders, progress summaries, and categories for personal growth.
-
-### 📝 Notes System
-
-The notes module supports text notes, structured blocks, checklists, tags, pinned notes, archive state, reminders, voice-note flows, and task-linked notes.
-
-### 🕌 Spiritual Planning
-
-Smart Life Planner includes a dedicated spiritual module:
-
-- prayer tracking
-- missed prayer tracking
-- prayer history
-- Qibla direction
-- Quran goal tracking
-- Ramadan mode
-- Islamic calendar
-- Dhikr reminders
-- prayer settings
-
-This is one of the main areas that makes the app different from normal productivity apps.
-
-### 🔔 Reminders & Notifications
-
-The reminder system supports task, note, habit, prayer, and Ramadan reminders with snooze/reschedule logic, notification center support, and stale reminder invalidation.
-
----
-
-## 🧠 H-ASAE Scheduling Engine
-
-The **Human-Aware Adaptive Scheduling & Automation Engine (H-ASAE)** is the deterministic, explainable planning layer behind Smart Life Planner. Rather than relying on an opaque model, it combines rule-based eligibility, weighted task scoring, overload detection, prayer-aware time constraints, and user-confirmed schedule generation.
-
-Traditional task apps usually ask:
-
-> “What tasks are due?”
-
-Smart Life Planner asks:
-
-> “What makes sense for this user right now?”
-
-The engine considers:
-
-- priorities
-- deadlines
-- available time
-- habits
-- focus sessions
-- energy level
-- prayer times
-- daily rhythm
-- personal routine
-
-Then it helps users decide what to focus on next, what can be delayed, and how to balance work, self-improvement, and spiritual commitments.
-
----
-
-## 🏗️ Architecture
-
-```text
-┌────────────────────────────────────────────┐
-│              Flutter Mobile App            │
-│       UI · Riverpod · Local Features        │
-└──────────────────────┬─────────────────────┘
-                       │ REST API
-┌──────────────────────▼─────────────────────┐
-│                FastAPI Backend              │
-│ Auth · Tasks · Notes · Habits · Prayer · AI │
-└──────────────────────┬─────────────────────┘
-                       │ SQLAlchemy / Alembic
-┌──────────────────────▼─────────────────────┐
-│                 PostgreSQL DB               │
-│ Users · Tasks · Notes · Habits · Reminders  │
-└────────────────────────────────────────────┘
-```
-
-### Main Mobile Modules
-
-- Auth and onboarding
-- Home dashboard
-- Quick Capture
-- Tasks
-- Notes
-- Habits
-- Focus
-- Prayer / Qibla / Ramadan / Quran
-- Profile / Settings / Support
-
-### Main Backend Modules
-
-- Authentication
-- User settings
-- Tasks and projects
-- Notes
-- Habits
-- Focus sessions
-- Prayer and spiritual tools
-- Reminders
-- AI/voice contracts
-- Analytics
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
+| Area | What you can do |
 |---|---|
-| Mobile | Flutter / Dart |
-| State Management | Riverpod |
-| Backend | FastAPI / Python |
-| Database | PostgreSQL |
-| ORM / Migrations | SQLAlchemy + Alembic |
-| Auth | JWT |
-| Notifications | Local notifications + backend reminder model |
-| AI / Voice | Groq API, Whisper Large v3 Turbo, Llama task parsing, and deterministic H-ASAE scheduling |
+| **Tasks** | Use lists, a calendar, a Kanban board, GTD buckets, the Eisenhower matrix and project timelines |
+| **Quick capture** | Add tasks, notes and checklists by typing or by voice |
+| **Habits** | Track streaks, set reminders and see weekly progress |
+| **Focus** | Run timed sessions and review your focus history |
+| **Notes** | Write text notes, checklists and voice notes, with tags and links to tasks |
+| **Prayer** | See prayer times, log prayers, find the Qibla and set Quran and Ramadan goals |
+| **Reminders** | Snooze, reschedule or dismiss reminders from one place |
 
----
+## How the daily plan works
 
-## 📁 Project Structure
+The planner is called H-ASAE, short for Human-Aware Adaptive Scheduling and Automation Engine. It uses fixed rules rather than a trained model, so the same day always gives the same plan.
 
-```text
-Smart-Life-Planner/
-├── backend/
-│   ├── app/
-│   │   ├── api/              # FastAPI routes
-│   │   ├── core/             # config, security, shared setup
-│   │   ├── models/           # SQLAlchemy models
-│   │   ├── repositories/     # database access layer
-│   │   ├── schemas/          # Pydantic DTOs
-│   │   └── services/         # business logic and integrations
-│   ├── alembic/              # database migrations
-│   ├── tests/                # backend tests
-│   └── requirements.txt
-│
-├── mobile/
-│   ├── lib/
-│   │   ├── core/             # networking, theme, notifications, shared utilities
-│   │   ├── features/         # auth, home, tasks, notes, habits, prayer, etc.
-│   │   └── routes/           # app routing
-│   ├── assets/               # images, icons, fonts, app assets
-│   ├── test/                 # Flutter tests
-│   └── pubspec.yaml
-│
-├── docs/                     # audits, reliability gates, planning docs
-├── README.md
-└── .gitignore
+1. It starts with the hours between your wake and sleep times.
+2. It sets aside prayer times and anything you already scheduled.
+3. It scores each task on priority, deadline, energy and other factors.
+4. It fits the best-scoring tasks into the free time and shows the score beside each one.
+5. You review the plan. Nothing is saved until you accept it.
+
+## Architecture
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#efe9ff','primaryTextColor':'#1b1f24','primaryBorderColor':'#6a3df0','lineColor':'#6a3df0','edgeLabelBackground':'#ffffff'}}}%%
+flowchart LR
+    A[Flutter app<br/>Riverpod] -->|REST + JWT| B[FastAPI]
+    B --> C[Scheduling engine]
+    B --> D[(PostgreSQL)]
+    B --> E[Prayer time calculation]
+    B -.optional.-> F[Groq<br/>voice and task parsing]
+    B -.optional.-> G[Email, Google and Apple sign-in]
 ```
 
----
+```text
+backend/   FastAPI routes, services, models, migrations and tests
+mobile/    Flutter app and tests
+docs/      Design notes, algorithms and feature audits
+```
 
-## 🚀 How to Run
+## Run it locally
 
-### 1. Clone the Repository
+You need Docker, Python 3.12, and Flutter 3.47.
+
+**1. Start the database**
 
 ```bash
 git clone https://github.com/MahmoudNagiubX/Smart-Life-Planner.git
 cd Smart-Life-Planner
+cp backend/.env.example backend/.env
+docker compose -f infrastructure/docker-compose.yml up -d db
 ```
 
----
-
-## ⚙️ Backend Setup
+**2. Start the backend**
 
 ```bash
 cd backend
 python -m venv .venv
-```
-
-Activate the environment:
-
-```bash
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-```
-
-```bash
-# macOS / Linux
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-Create `backend/.env`:
-
-```env
-ENVIRONMENT=development
-DATABASE_URL=postgresql+psycopg2://postgres:YOUR_PASSWORD@localhost:5432/smart_life_planner
-SECRET_KEY=change_me_to_a_secure_secret
-ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=1440
-GROQ_API_KEY=your_groq_api_key
-
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USERNAME=your_email@gmail.com
-SMTP_PASSWORD=your_gmail_app_password
-SMTP_FROM_EMAIL=your_email@gmail.com
-SMTP_FROM_NAME=Smart Life Planner
-SMTP_USE_TLS=true
-
-GOOGLE_CLIENT_ID=your_google_web_client_id.apps.googleusercontent.com
-APPLE_APP_BUNDLE_ID=com.yourcompany.smartlifeplanner
-```
-
-Run migrations:
-
-```bash
+source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 python -m alembic upgrade head
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Start the backend:
+Check it at <http://localhost:8000/health>.
 
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-Check health:
-
-```text
-http://localhost:8000/health
-```
-
-Expected:
-
-```json
-{"status": "ok", "service": "smart-life-planner-api"}
-```
-
----
-
-## 📱 Mobile App Setup
+**3. Start the app**
 
 ```bash
 cd mobile
 flutter pub get
-```
-
-Run on Android emulator:
-
-```bash
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 ```
 
-Run on a real Android phone:
+`10.0.2.2` is how the Android emulator reaches your computer. On a real phone, use your computer's local network address instead. Only debug builds allow plain HTTP; release builds need an HTTPS backend.
 
-```bash
-flutter run --dart-define=API_BASE_URL=http://YOUR_LAN_IP:8000/api/v1
-```
+### Optional settings
 
-Example:
+Add these to `backend/.env`, and keep that file out of Git.
 
-```bash
-flutter run --dart-define=API_BASE_URL=http://192.168.1.8:8000/api/v1
-```
-
-> A real phone cannot use `127.0.0.1` for the backend. Use your computer LAN IP and keep both devices on the same Wi-Fi.
-
----
-
-## 🔑 Social Sign-In Notes
-
-Google and Apple sign-in require external provider configuration.
-
-For Google:
-
-- Android package name must match the registered app
-- SHA-1 / SHA-256 fingerprints must be added
-- Flutter `default_web_client_id` must match backend `GOOGLE_CLIENT_ID`
-- the backend must use the Web OAuth Client ID
-
-For Apple:
-
-- set `APPLE_APP_BUNDLE_ID` to the iOS bundle ID
-- enable the Sign in with Apple capability for the iOS app
-- display the Apple button only on supported platforms
-
-When provider settings are missing or invalid, the backend returns setup-aware errors instead of silently accepting unverified tokens.
-
----
-
-## 📧 Email Verification Notes
-
-For Gmail SMTP, use a Google App Password, not your normal Gmail password.
-
-For local/college demos, keep:
-
-```env
-ENVIRONMENT=development
-```
-
-Development mode allows safe verification/reset codes for testing.
-
----
-
-## 🧪 Testing
-
-Backend tests:
-
-```bash
-cd backend
-python -m pytest
-```
-
-Migration checks:
-
-```bash
-python -m alembic heads
-python -m alembic current
-```
-
-Flutter analysis and tests:
-
-```bash
-cd mobile
-flutter analyze
-flutter test
-```
-
----
-
-## ✅ Current Status
-
-Smart Life Planner is prepared as a **college submission / demo-ready MVP**.
-
-Stable demo flows include:
-
-- register / login / email verification
-- onboarding
-- dashboard
-- quick capture and voice actions
-- tasks and calendar
-- notes
-- habits
-- focus
-- prayer, Qibla, Quran Goal, Ramadan Mode
-- profile, settings, support, and logout
-
-Known caveats:
-
-- Google Sign-In requires correct external OAuth setup
-- Apple Sign-In requires the correct bundle ID and Apple capability configuration
-- real SMTP requires a Gmail App Password or another mail provider
-- advanced AI Life Coach detail pages are deferred
-- standalone journal route is deferred
-- some advanced smart-note AI/OCR actions are future work depending on the active build
-
----
-
-## 🧠 Algorithms Used
-
-| Algorithm / Technique | Used For |
+| Setting | Turns on |
 |---|---|
-| Rule-based classification | GTD buckets, Eisenhower Matrix, prayer states |
-| Weighted scoring | priorities and smart suggestions |
-| Time-window checks | reminders, prayer-aware planning, focus blocks |
-| Sequential counting | habit streaks and focus streaks |
-| Aggregation | dashboard, analytics, weekly summaries |
-| Great-circle bearing formula | Qibla direction |
-| NLP / information extraction | voice capture and quick task parsing |
-| State-machine logic | auth flow, focus sessions, reminder lifecycle |
-| Defensive parsing | stable mobile handling for old/null data |
+| `GROQ_API_KEY` | Voice transcription and smarter task parsing |
+| `SMTP_*` | Real verification and password reset emails |
+| `GOOGLE_CLIENT_ID` | Google sign-in |
+| `APPLE_APP_BUNDLE_ID` | [Apple sign-in](docs/apple_sign_in.md) |
 
----
+Without email settings, development mode shows the verification code in the app. Set `ENVIRONMENT=production` and a long random `SECRET_KEY` before exposing the backend to anyone else.
 
-## 👨‍💻 Author
+### Run the tests
 
-<div align="center">
+```bash
+cd backend && pip install -r requirements-dev.txt && python -m pytest -q
+cd mobile && flutter test
+```
 
-### Mahmoud Nagiub
+## Status
 
-**Software Engineering Student · AI & Software Engineering**
+This is a working student project, not a published app.
 
-[![GitHub](https://img.shields.io/badge/GitHub-MahmoudNagiubX-181717?style=for-the-badge&logo=github)](https://github.com/MahmoudNagiubX)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mahmoudnagiubb/)
+- There is no app download yet, because release builds don't have their own signing key and there is no hosted backend.
+- The AI coach detail pages and the separate journal screen aren't finished.
+- Voice features, email, and Google and Apple sign-in each need their own keys and aren't covered by the automated tests end to end.
 
-</div>
+## Author
 
----
-
-<div align="center">
-
-## ⭐ Smart Life Planner
-
-**Plan better. Focus deeper. Grow consistently. Live a balanced life.**
-
-</div>
+[Mahmoud Nagiub](https://github.com/MahmoudNagiubX), Software Engineering student at the Egyptian Chinese University.
