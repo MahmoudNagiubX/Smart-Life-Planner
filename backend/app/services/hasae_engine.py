@@ -7,6 +7,8 @@ from datetime import datetime, date, time, timedelta, timezone
 from typing import Optional
 import uuid
 
+from app.services.context_snapshot import safe_zone
+
 
 # ── Constants ──────────────────────────────────────────────
 
@@ -463,6 +465,7 @@ def generate_daily_smart_plan(
     sleep_time: Optional[str],
     completed_task_ids: set[str],
     existing_blocks: list[dict] | None = None,
+    timezone_name: Optional[str] = None,
 ) -> dict:
     """
     Feature: H-ASAE - Human-Aware Adaptive Scheduling & Automation Engine
@@ -477,8 +480,10 @@ def generate_daily_smart_plan(
     """
     day_start_time = _parse_clock(wake_time, time(hour=7))
     day_end_time = _parse_clock(sleep_time, time(hour=23))
-    day_start = datetime.combine(target_date, day_start_time, tzinfo=timezone.utc)
-    day_end = datetime.combine(target_date, day_end_time, tzinfo=timezone.utc)
+    # Wake and sleep times are the user's local clock.
+    user_zone = safe_zone(timezone_name)
+    day_start = datetime.combine(target_date, day_start_time, tzinfo=user_zone).astimezone(timezone.utc)
+    day_end = datetime.combine(target_date, day_end_time, tzinfo=user_zone).astimezone(timezone.utc)
     if day_end <= day_start:
         day_end += timedelta(days=1)
 

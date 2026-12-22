@@ -121,6 +121,7 @@ async def _build_daily_plan(
         target_date=target_date,
         wake_time=settings.wake_time if settings else None,
         sleep_time=settings.sleep_time if settings else None,
+        timezone_name=settings.timezone if settings else None,
         completed_task_ids=completed_ids,
         existing_blocks=protected_blocks,
     )

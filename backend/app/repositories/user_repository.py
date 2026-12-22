@@ -2,6 +2,7 @@ import uuid
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.models.user import User, UserSettings, AuthProvider
+from app.schemas.settings import DEFAULT_DASHBOARD_WIDGETS
 
 
 async def get_user_by_email(db: AsyncSession, email: str) -> User | None:
@@ -46,7 +47,10 @@ async def create_user(
     db.add(user)
     await db.flush()
 
-    settings = UserSettings(user_id=user.id)
+    settings = UserSettings(
+        user_id=user.id,
+        dashboard_widgets=list(DEFAULT_DASHBOARD_WIDGETS),
+    )
     db.add(settings)
     await db.commit()
     await db.refresh(user)
