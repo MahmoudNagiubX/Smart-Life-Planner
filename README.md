@@ -1,41 +1,28 @@
-<div align="center">
+<a id="top"></a>
 
-<img src="docs/images/banner.webp" alt="Smart Life Planner: tasks, habits, focus and prayer times in one daily plan" width="100%" />
+<p align="center">
+  <img src="docs/images/banner.webp" alt="Smart Life Planner: tasks, habits, focus and prayer times in one daily plan" width="100%" />
+</p>
 
-**A mobile app that plans your day around your tasks, your energy and your prayer times.**
+<p align="center">
+  <a href="https://github.com/MahmoudNagiubX/Smart-Life-Planner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MahmoudNagiubX/Smart-Life-Planner/ci.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white" alt="Test status" /></a>
+  <img src="https://img.shields.io/badge/status-working%20project-6A3DF0?style=flat-square" alt="status: working project" />
+  <img src="https://img.shields.io/badge/languages-English%20%2B%20Arabic-6A3DF0?style=flat-square" alt="languages: English + Arabic" />
+  <img src="https://img.shields.io/badge/platform-Android-6A3DF0?style=flat-square&logo=android&logoColor=white" alt="platform: Android" />
+</p>
 
-[![CI](https://github.com/MahmoudNagiubX/Smart-Life-Planner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Smart-Life-Planner/actions/workflows/ci.yml)
-
-<img src="https://img.shields.io/badge/Flutter-6A3DF0?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
-<img src="https://img.shields.io/badge/Riverpod-6A3DF0?style=for-the-badge" alt="Riverpod" />
-<img src="https://img.shields.io/badge/FastAPI-6A3DF0?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-<img src="https://img.shields.io/badge/PostgreSQL-6A3DF0?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-<img src="https://img.shields.io/badge/SQLAlchemy-6A3DF0?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
-
-[Screenshots](#screenshots) · [Features](#features) · [Daily plan](#how-the-daily-plan-works) · [Architecture](#architecture) · [Run it](#run-it-locally)
-
-</div>
+<p align="center">
+  <a href="#overview"><b>Overview</b></a> &nbsp;•&nbsp; <a href="#features"><b>Features</b></a> &nbsp;•&nbsp; <a href="#screenshots"><b>Screenshots</b></a> &nbsp;•&nbsp; <a href="#how-the-daily-plan-works"><b>Daily plan</b></a> &nbsp;•&nbsp; <a href="#getting-started"><b>Getting started</b></a> &nbsp;•&nbsp; <a href="#limitations"><b>Limitations</b></a>
+</p>
 
 ## Overview
 
 Most people keep tasks, habits, notes, a focus timer and prayer times in separate apps. Smart Life Planner puts them together, then uses all of it to suggest a realistic plan for the day. It works in English and Arabic.
 
-## Screenshots
-
-| Home | Daily plan | Prayer times | Tasks |
-|---|---|---|---|
-| ![Home screen with today's tasks, next prayer and focus timer](docs/images/home.webp) | ![Daily plan with scored focus blocks from 6:30 in the morning](docs/images/daily-plan.webp) | ![Prayer screen showing Isha next and four prayers completed](docs/images/prayer.webp) | ![Task list with priorities and progress for today](docs/images/tasks.webp) |
-
-| Habits | Focus | Notes |
-|---|---|---|
-| ![Habit list with streaks and categories](docs/images/habits.webp) | ![Focus timer set to a 25 minute session](docs/images/focus.webp) | ![Notes grid with tags and a checklist](docs/images/notes.webp) |
-
-These show the real app and backend, run on a desktop with made-up data.
-
 ## Features
 
-| Area | What you can do |
-|---|---|
+| Feature | What you can do |
+| :--- | :--- |
 | **Tasks** | Use lists, a calendar, a Kanban board, GTD buckets, the Eisenhower matrix and project timelines |
 | **Quick capture** | Add tasks, notes and checklists by typing or by voice |
 | **Habits** | Track streaks, set reminders and see weekly progress |
@@ -43,6 +30,49 @@ These show the real app and backend, run on a desktop with made-up data.
 | **Notes** | Write text notes, checklists and voice notes, with tags and links to tasks |
 | **Prayer** | See prayer times, log prayers, find the Qibla and set Quran and Ramadan goals |
 | **Reminders** | Snooze, reschedule or dismiss reminders from one place |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/images/home.webp" alt="Home screen with today's tasks, next prayer and focus timer" width="100%" /><br />
+      <sub><b>Home</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/daily-plan.webp" alt="Daily plan with scored focus blocks from 6:30 in the morning" width="100%" /><br />
+      <sub><b>Daily plan</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/prayer.webp" alt="Prayer screen showing Isha next and four prayers completed" width="100%" /><br />
+      <sub><b>Prayer times</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/tasks.webp" alt="Task list with priorities and progress for today" width="100%" /><br />
+      <sub><b>Tasks</b></sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/images/habits.webp" alt="Habit list with streaks and categories" width="76%" /><br />
+      <sub><b>Habits</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/focus.webp" alt="Focus timer set to a 25 minute session" width="76%" /><br />
+      <sub><b>Focus</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/notes.webp" alt="Notes grid with tags and a checklist" width="76%" /><br />
+      <sub><b>Notes</b></sub>
+    </td>
+  </tr>
+</table>
+
+> [!NOTE]
+> These show the real app and backend with made-up data.
 
 ## How the daily plan works
 
@@ -67,15 +97,35 @@ flowchart LR
     B -.optional.-> G[Email, Google and Apple sign-in]
 ```
 
-```text
-backend/   FastAPI routes, services, models, migrations and tests
-mobile/    Flutter app and tests
-docs/      Design notes, algorithms and feature audits
-```
+| Folder | Contents |
+| :--- | :--- |
+| `backend/` | FastAPI routes, services, models, migrations and tests |
+| `mobile/` | Flutter app and tests |
+| `docs/` | Design notes, algorithms and feature audits |
 
-## Run it locally
+## Built with
 
-You need Docker, Python 3.12, and Flutter 3.47.
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-6A3DF0?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Riverpod-6A3DF0?style=for-the-badge" alt="Riverpod" />
+  <img src="https://img.shields.io/badge/Python-6A3DF0?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-6A3DF0?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-6A3DF0?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-6A3DF0?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/Docker-6A3DF0?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
+
+## Getting started
+
+### Requirements
+
+| Tool | Version |
+| :--- | :--- |
+| Docker | Any recent version |
+| Python | 3.12 |
+| Flutter | 3.47 |
+
+### Installation
 
 **1. Start the database**
 
@@ -129,7 +179,7 @@ cd backend && pip install -r requirements-dev.txt && python -m pytest -q
 cd mobile && flutter test
 ```
 
-## Status
+## Limitations
 
 This is a working student project, not a published app.
 
@@ -137,6 +187,10 @@ This is a working student project, not a published app.
 - The AI coach detail pages and the separate journal screen aren't finished.
 - Voice features, email, and Google and Apple sign-in each need their own keys and aren't covered by the automated tests end to end.
 
-## Author
+---
 
-[Mahmoud Nagiub](https://github.com/MahmoudNagiubX), Software Engineering student at the Egyptian Chinese University.
+<p align="center">
+  Built by <a href="https://github.com/MahmoudNagiubX"><b>Mahmoud Nagiub</b></a>, Software Engineering student at the Egyptian Chinese University
+  <br />
+  <a href="https://github.com/MahmoudNagiubX">GitHub</a> &nbsp;•&nbsp; <a href="https://www.linkedin.com/in/mahmoudnagiubb/">LinkedIn</a> &nbsp;•&nbsp; <a href="#top">Back to top</a>
+</p>
