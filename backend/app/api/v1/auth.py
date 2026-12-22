@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from jose import jwt as jose_jwt, JWTError
+import jwt
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
@@ -409,7 +409,7 @@ async def google_sign_in(
         )
     except ValueError as exc:
         try:
-            claims = jose_jwt.get_unverified_claims(payload.id_token)
+            claims = jwt.decode(payload.id_token, options={"verify_signature": False})
             logger.warning(
                 "Invalid Google token: %s | expected_aud=%s actual_aud=%s issuer=%s email=%s",
                 exc,
@@ -550,7 +550,7 @@ async def update_me(
 # ── Apple Sign-In ──────────────────────────────────────────────────────────
 # Apple identity tokens are JWTs signed with Apple's private key.
 # We verify them using Apple's published JWKS (public keys) — no additional
-# library beyond python-jose (already in requirements.txt) is required.
+# library beyond PyJWT (already in requirements.txt) is required.
 #
 # References:
 #   https://developer.apple.com/documentation/sign_in_with_apple/sign_in_with_apple_rest_api/authenticating_users_with_sign_in_with_apple
@@ -582,8 +582,8 @@ def _verify_apple_identity_token(
     """
     # 1. Read the unverified header to find the key ID
     try:
-        unverified_header = jose_jwt.get_unverified_header(identity_token)
-    except JWTError as exc:
+        unverified_header = jwt.get_unverified_header(identity_token)
+    except jwt.PyJWTError as exc:
         raise HTTPException(status_code=400, detail=f"Invalid Apple token header: {exc}")
 
     kid = unverified_header.get("kid")
@@ -606,14 +606,14 @@ def _verify_apple_identity_token(
 
     # 3. Decode + verify signature, issuer, audience, and expiry
     try:
-        claims = jose_jwt.decode(
+        claims = jwt.decode(
             identity_token,
-            matching_key,
+            jwt.PyJWK.from_dict(matching_key).key,
             algorithms=["RS256"],
             audience=audience,
             issuer=APPLE_ISSUER,
         )
-    except JWTError as exc:
+    except jwt.PyJWTError as exc:
         raise HTTPException(
             status_code=400,
             detail=f"Apple token verification failed: {exc}",
