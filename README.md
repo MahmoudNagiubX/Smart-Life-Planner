@@ -19,6 +19,13 @@
 
 Most people keep tasks, habits, notes, a focus timer and prayer times in separate apps. Smart Life Planner puts them together, then uses all of it to suggest a realistic plan for the day. It works in English and Arabic.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/animated/plan-dark.svg" />
+    <img src="docs/animated/plan-light.svg" alt="Prayer times and a class are placed first, then tasks slide into the free time by score." width="100%" />
+  </picture>
+</p>
+
 ## Features
 
 | Feature | What you can do |
@@ -159,7 +166,9 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 
 `10.0.2.2` is how the Android emulator reaches your computer. On a real phone, use your computer's local network address instead. Only debug builds allow plain HTTP; release builds need an HTTPS backend.
 
-### Optional settings
+<details>
+<summary><b>Optional settings</b></summary>
+<br />
 
 Add these to `backend/.env`, and keep that file out of Git.
 
@@ -172,12 +181,18 @@ Add these to `backend/.env`, and keep that file out of Git.
 
 Without email settings, development mode shows the verification code in the app. Set `ENVIRONMENT=production` and a long random `SECRET_KEY` before exposing the backend to anyone else.
 
-### Run the tests
+</details>
+
+<details>
+<summary><b>Run the tests</b></summary>
+<br />
 
 ```bash
 cd backend && pip install -r requirements-dev.txt && python -m pytest -q
 cd mobile && flutter test
 ```
+
+</details>
 
 ## Limitations
 
